@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Sorting Visualizer</h1>
+    <div class="controls">
+      <div class="control-group">
+        <label>Algorithm</label>
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Array Size: <span id="sizeVal">40</span></label>
+        <input type="range" id="arraySize" min="10" max="80" value="40"/>
+      </div>
+      <div class="control-group">
+        <label>Speed: <span id="speedVal">50</span>ms</label>
+        <input type="range" id="speed" min="5" max="200" value="50"/>
+      </div>
+      <div class="buttons">
+        <button id="generateBtn" onclick="generateArray()">🔀 Generate</button>
+        <button id="sortBtn" onclick="startSort()">▶ Sort</button>
+        <button id="stopBtn" onclick="stopSort()" disabled>⏹ Stop</button>
+      </div>
+    </div>
+    <div id="stats" class="stats">
+      <span>Comparisons: <b id="compCount">0</b></span>
+      <span>Swaps: <b id="swapCount">0</b></span>
+      <span>Time: <b id="timeElapsed">0ms</b></span>
+    </div>
+    <div id="bars" class="bars-container"></div>
+    <div class="legend">
+      <span class="leg default">Default</span>
+      <span class="leg comparing">Comparing</span>
+      <span class="leg swapping">Swapping</span>
+      <span class="leg sorted">Sorted</span>
+    </div>
+  </div>
+  <script src="visualizer.js"></script>
+</body>
+</html>
